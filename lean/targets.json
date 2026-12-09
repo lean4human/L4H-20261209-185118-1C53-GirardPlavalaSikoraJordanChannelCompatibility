@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-185118-1C53-GirardPlavalaSikoraJordanChannelCompatibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove the following claim. For every positive integer $d$, every compatible pair of quantum channels $\\Phi,\\Psi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$ is Jordan compatible in the sense of Definition 27.",
+          "title": "Girard–Plávala–Sikora conjecture on Jordan compatibility of equal-dimensional quantum channels",
+          "value": "The conjecture asks whether feasibility of the generalized Jordan construction characterizes pairs of compatible channels in equal dimension, including noninvertible channels."
+        },
+        "zh": {
+          "statement": "证明或否证下列命题。对每个正整数 $d$，任意一对相容的量子信道 $\\Phi,\\Psi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$ 都满足定义 27 的 Jordan 相容性。",
+          "title": "Girard–Plávala–Sikora 关于等维量子信道 Jordan 相容性的猜想",
+          "value": "该猜想询问，在输入与输出等维的情形下，广义 Jordan 积的可行性是否足以刻画所有相容信道对，包括含有不可逆信道的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mark Girard",
+          "Martin Plávala",
+          "Jamie Sikora"
+        ],
+        "locator": "arXiv:2009.03279v1, §5.4, printed and PDF p. 29, final paragraph after Theorem 30, for the pair in C(X) × C(X). Restated in §9, p. 42, under “Open problems.”",
+        "path": "README.md",
+        "prior_credit": "Girard, Plávala and Sikora posed the conjecture in the 2020 preprint. Their Proposition 26 proves that Jordan compatibility implies compatibility, and Theorem 30 establishes equivalence for invertible channels. TrureTuring later formalized a refutation of the converse on M₄(ℂ) in the cited fixed declaration.",
+        "revision": "8147e3e01591f2f2718715c7d94a709338c808e8",
+        "sha256": "fd91bcf53a44fc006201a6b55301d32840da308077db4cf1ba41880d3ff09128"
+      },
+      "state": "preparing",
+      "target_digest": "ac9d921941909392f99cf57fafec57cb28d243ca2ed06cf56f7bfb30005a51f5"
+    }
+  }
 }
