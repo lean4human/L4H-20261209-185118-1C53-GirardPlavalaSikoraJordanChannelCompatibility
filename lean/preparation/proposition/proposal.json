@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove the following claim. For every positive integer $d$, every compatible pair of quantum channels $\\Phi,\\Psi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$ is Jordan compatible in the sense of Definition 27.",
+      "id": "universal-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 0 < d → ∀ (Φ Ψ : Map (Fin d) (Fin d)),\n    IsChannel (⇑Φ) → IsChannel (⇑Ψ) → Compatible Φ Ψ → JordanCompatible Φ Ψ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A quantum channel is a complex-linear, completely positive and trace-preserving map. Put $X=X_1=X_2=Y_1=Y_2=\\mathbb C^d$, where $X_1,X_2$ denote the two input copies of $X$, and $Y_1,Y_2$ are the output spaces of $\\Phi,\\Psi$, respectively.",
+      "id": "quantum-channel",
+      "lean_fragment": "∃ r : ℕ, ∃ K : Fin r → Matrix B A ℂ,\n    (∑ k, (K k).conjTranspose * K k) = 1 ∧ ∀ ρ, T ρ = ofKraus K ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pair is compatible if there is a channel $\\Gamma\\colon M_d(\\mathbb C)\\to M_{d^2}(\\mathbb C)$ with output on $Y_1\\otimes Y_2$ such that $\\operatorname{Tr}_{Y_2}(\\Gamma(R))=\\Phi(R)$ and $\\operatorname{Tr}_{Y_1}(\\Gamma(R))=\\Psi(R)$ for every $R\\in M_d(\\mathbb C)$.",
+      "id": "joint-channel",
+      "lean_fragment": "∃ Γ : Map (Fin d) (Fin d × Fin d), IsChannel (⇑Γ) ∧\n    (∀ R, partialTraceRight (Γ R) = Φ R) ∧ (∀ R, partialTraceLeft (Γ R) = Ψ R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pair is Jordan compatible if there exists a Hermitian operator $A$ on $X\\otimes X_1\\otimes X_2$ satisfying",
+      "id": "hermitian-witness",
+      "lean_fragment": "∃ A : Mat (Fin d × (Fin d × Fin d)), A.IsHermitian ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{Tr}_{X_1}(A)=\\operatorname{Tr}_{X_2}(A)\n=J(\\operatorname{id}_{M_d(\\mathbb C)})=\\sum_{i,j=1}^{d}E_{ij}\\otimes E_{ij}\n$$",
+      "id": "identity-choi-marginals",
+      "lean_fragment": "traceX1 A = identityChoi d ∧ traceX2 A = identityChoi d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(\\operatorname{id}_{M_d(\\mathbb C)}\\otimes\\Phi\\otimes\\Psi)(A)\\succeq 0.\n$$\nHere $E_{ij}$ are the matrix units, $J$ is the unnormalized Choi representation, and $\\succeq 0$ denotes positive semidefiniteness.",
+      "id": "positive-jordan-image",
+      "lean_fragment": "(jordanAction Φ Ψ A).PosSemidef",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8147e3e01591f2f2718715c7d94a709338c808e8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the full positive-dimensional implication in §5.4 using finite Kraus families, universal joint-channel marginal identities, and the Hermitian generalized Jordan witness.",
+      "credit": "Mark Girard, Martin Plávala and Jamie Sikora posed the conjecture in their 2020 preprint. They proved the reverse implication in Proposition 26 and the equivalence in the invertible case in Theorem 30. The cited TrureTuring result supplies a dimension-four refutation.",
+      "motivation": "The conjecture asks whether semidefinite feasibility of the generalized Jordan construction characterizes compatible quantum channel pairs with a common input and output dimension.",
+      "statement": "Prove or disprove the following claim. For every positive integer $d$, every compatible pair of quantum channels $\\Phi,\\Psi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$ is Jordan compatible in the sense of Definition 27.",
+      "title": "Girard–Plávala–Sikora conjecture on Jordan compatibility of equal-dimensional quantum channels"
+    },
+    "zh": {
+      "contribution": "Lean 目标以有限 Kraus 族、对所有输入成立的联合信道偏迹条件和 Hermitian 广义 Jordan 见证，形式化第 5.4 节的全称蕴含。",
+      "credit": "Mark Girard、Martin Plávala 与 Jamie Sikora 在 2020 年预印本中提出猜想，在命题 26 证明逆向蕴含，在定理 30 证明可逆情形下的等价。所引 TrureTuring 声明给出四维否证。",
+      "motivation": "猜想询问在输入与输出等维时，广义 Jordan 构造的半正定可行性是否刻画所有相容量子信道对，包括含有不可逆信道的情形。",
+      "statement": "证明或否证下列命题。对每个正整数 $d$，任意一对相容的量子信道 $\\Phi,\\Psi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$ 都满足定义 27 的 Jordan 相容性。",
+      "title": "Girard–Plávala–Sikora 关于等维量子信道 Jordan 相容性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-185118-1C53-GirardPlavalaSikoraJordanChannelCompatibility",
+  "review_scope": {
+    "boundary_cases": "The source assumes positive dimension and the Lean premise is 0 < d. The smallest included dimension is one. The fixed upstream refutation uses dimension four.",
+    "correspondence": {
+      "conclusion": "The consequent is the existence of a single Hermitian witness whose two input-copy traces equal the identity Choi matrix and whose tensor image is positive semidefinite.",
+      "correspondence": "The target’s IsChannel uses the finite-dimensional Kraus characterization of CPTP maps. The matrix partial traces and identity Choi matrix encode Eqs. (38) and (117)–(120). The Choi positivity criterion gives Definition 27.",
+      "definitions": "Definition 10 gives a joint channel with two partial-trace marginals. Definitions 25 and 27 use one Hermitian witness with two unnormalized Choi marginals and a completely positive generalized Jordan product.",
+      "hypotheses": "For every positive common dimension d, the two complex-linear maps on M_d(ℂ) are channels and share a joint channel whose marginals agree on every input.",
+      "reviewer": "site-review-m56D4EMwA6a1evGXinHYYBTrJfvyaN5HQ9I4_pR8GRY",
+      "scope": "The formalization covers the pairs in C(X) × C(X) in §5.4, including noninvertible pairs. The additional dimension-dependence question in §9 concerns which choices of dimensions admit such pairs.",
+      "source_statement": "The last paragraph of §5.4 conjectures the absence of a compatible pair in C(X) failing generalized Jordan compatibility. The first paragraph of §9 restates the equivalence question."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own finite Kraus maps, partial traces, identity Choi matrix and tensor action. Paper correspondence uses the finite-dimensional Kraus characterization and the Choi positivity criterion.",
+    "domains": "All strictly positive natural d are allowed. Matrix indices for input, Choi reference, copied inputs and the individual outputs are Fin d. The joint output is indexed by Fin d × Fin d.",
+    "nonvacuity": "For d = 1, the two scalar identity channels with the scalar identity as their joint channel satisfy the antecedent, and A = 1 satisfies the Jordan witness conditions.",
+    "preparer": "site-publication-8147e3e01591f2f2718715c7d94a709338c808e8",
+    "reviewer": "site-review-m56D4EMwA6a1evGXinHYYBTrJfvyaN5HQ9I4_pR8GRY",
+    "source_sha256": "fd91bcf53a44fc006201a6b55301d32840da308077db4cf1ba41880d3ff09128",
+    "target_digest": "ac9d921941909392f99cf57fafec57cb28d243ca2ed06cf56f7bfb30005a51f5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark Girard",
+      "Martin Plávala",
+      "Jamie Sikora"
+    ],
+    "locator": "arXiv:2009.03279v1, §5.4, printed and PDF p. 29, final paragraph after Theorem 30, for the pair in C(X) × C(X). Restated in §9, p. 42, under “Open problems.”",
+    "path": "README.md",
+    "prior_credit": "Girard, Plávala and Sikora posed the conjecture in the 2020 preprint. Their Proposition 26 proves that Jordan compatibility implies compatibility, and Theorem 30 establishes equivalence for invertible channels. TrureTuring later formalized a refutation of the converse on M₄(ℂ) in the cited fixed declaration.",
+    "revision": "8147e3e01591f2f2718715c7d94a709338c808e8",
+    "sha256": "fd91bcf53a44fc006201a6b55301d32840da308077db4cf1ba41880d3ff09128"
+  },
+  "source_digest": "fd91bcf53a44fc006201a6b55301d32840da308077db4cf1ba41880d3ff09128",
+  "sources": {
+    "README.md": {
+      "sha256": "fd91bcf53a44fc006201a6b55301d32840da308077db4cf1ba41880d3ff09128"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\nabbrev JordanChannelCompatibility.Mat (ι : Type*) := Matrix ι ι ℂ\n\nopen JordanChannelCompatibility\n\nabbrev JordanChannelCompatibility.Map (ι κ : Type*) := Mat ι →ₗ[ℂ] Mat κ\n\n/-- The linear map given by a finite Kraus family. -/\nnoncomputable def JordanChannelCompatibility.ofKraus {A B R κ : Type*} [Fintype A]\n    [Star R] [CommSemiring R] [Fintype κ] (K : κ → Matrix B A R) :\n    Matrix A A R →ₗ[R] Matrix B B R :=\n  ∑ k : κ, {\n    toFun X := K k * X * (K k).conjTranspose\n    map_add' x y := by rw [Matrix.mul_add, Matrix.add_mul]\n    map_smul' r x := by rw [RingHom.id_apply, Matrix.mul_smul, Matrix.smul_mul]\n  }\n\n/-- In finite dimensions, complete positivity and trace preservation have this Kraus form. -/\ndef JordanChannelCompatibility.IsChannel {A B : Type} [Fintype A] [DecidableEq A]\n    [Fintype B] [DecidableEq B] (T : Mat A → Mat B) : Prop :=\n  ∃ r : ℕ, ∃ K : Fin r → Matrix B A ℂ,\n    (∑ k, (K k).conjTranspose * K k) = 1 ∧ ∀ ρ, T ρ = ofKraus K ρ\n\n/-- Tensor two maps in the matrix-unit bases and regroup the two row and column indices. -/\nnoncomputable def JordanChannelCompatibility.tensorMap {A B C D R : Type*}\n    [Fintype A] [DecidableEq A] [Fintype B] [Fintype C] [Fintype D] [DecidableEq C]\n    [CommSemiring R] (M₁ : Matrix A A R →ₗ[R] Matrix B B R)\n    (M₂ : Matrix C C R →ₗ[R] Matrix D D R) :\n    Matrix (A × C) (A × C) R →ₗ[R] Matrix (B × D) (B × D) R :=\n  let h := LinearMap.toMatrix\n    (Module.Basis.tensorProduct (Matrix.stdBasis R A A) (Matrix.stdBasis R C C))\n    (Module.Basis.tensorProduct (Matrix.stdBasis R B B) (Matrix.stdBasis R D D))\n    (TensorProduct.map M₁ M₂)\n  let row := Equiv.prodProdProdComm B B D D\n  let col := Equiv.prodProdProdComm A A C C\n  let entries := Matrix.reindex row col h\n  Matrix.toLin (Matrix.stdBasis R (A × C) (A × C))\n    (Matrix.stdBasis R (B × D) (B × D)) entries\n\nnoncomputable def JordanChannelCompatibility.partialTraceLeft {A B : Type*} [Fintype A]\n    (joint : Mat (A × B)) : Mat B :=\n  fun b d => ∑ a, joint (a, b) (a, d)\n\nnoncomputable def JordanChannelCompatibility.partialTraceRight {A B : Type*} [Fintype B]\n    (joint : Mat (A × B)) : Mat A :=\n  fun a c => ∑ b, joint (a, b) (c, b)\n\nnoncomputable def JordanChannelCompatibility.traceX1 {d : ℕ}\n    (A : Mat (Fin d × (Fin d × Fin d))) :\n    Mat (Fin d × Fin d) :=\n  fun p q => ∑ r : Fin d, A (p.1, (r, p.2)) (q.1, (r, q.2))\n\nnoncomputable def JordanChannelCompatibility.traceX2 {d : ℕ}\n    (A : Mat (Fin d × (Fin d × Fin d))) :\n    Mat (Fin d × Fin d) :=\n  fun p q => ∑ r : Fin d, A (p.1, (p.2, r)) (q.1, (q.2, r))\n\n/-- The unnormalized Choi matrix of the identity channel. -/\nnoncomputable def JordanChannelCompatibility.identityChoi (d : ℕ) : Mat (Fin d × Fin d) :=\n  fun (j₁, i₁) (j₂, i₂) =>\n    (LinearMap.id : Map (Fin d) (Fin d)) (Matrix.single i₁ i₂ 1) j₁ j₂\n\nnoncomputable def JordanChannelCompatibility.jordanAction {d : ℕ}\n    (Φ Ψ : Map (Fin d) (Fin d)) (A : Mat (Fin d × (Fin d × Fin d))) :\n    Mat (Fin d × (Fin d × Fin d)) :=\n  tensorMap (LinearMap.id : Map (Fin d) (Fin d)) (tensorMap Φ Ψ) A\n\ndef JordanChannelCompatibility.Compatible {d : ℕ} (Φ Ψ : Map (Fin d) (Fin d)) : Prop :=\n  ∃ Γ : Map (Fin d) (Fin d × Fin d), IsChannel (⇑Γ) ∧\n    (∀ R, partialTraceRight (Γ R) = Φ R) ∧ (∀ R, partialTraceLeft (Γ R) = Ψ R)\n\ndef JordanChannelCompatibility.JordanCompatible {d : ℕ}\n    (Φ Ψ : Map (Fin d) (Fin d)) : Prop :=\n  ∃ A : Mat (Fin d × (Fin d × Fin d)), A.IsHermitian ∧\n    traceX1 A = identityChoi d ∧ traceX2 A = identityChoi d ∧ (jordanAction Φ Ψ A).PosSemidef\n\n/-- Girard, Plávala and Sikora's conjecture on channels with a common dimension. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 0 < d → ∀ (Φ Ψ : Map (Fin d) (Fin d)),\n    IsChannel (⇑Φ) → IsChannel (⇑Ψ) → Compatible Φ Ψ → JordanCompatible Φ Ψ\n",
+    "state": "preparing",
+    "target_digest": "ac9d921941909392f99cf57fafec57cb28d243ca2ed06cf56f7bfb30005a51f5"
+  },
+  "target_id": "proposition"
+}
