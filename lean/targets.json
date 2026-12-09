@@ -24,6 +24,30 @@
           "value": "该猜想询问，在输入与输出等维的情形下，广义 Jordan 积的可行性是否足以刻画所有相容信道对，包括含有不可逆信道的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The source assumes positive dimension and the Lean premise is 0 < d. The smallest included dimension is one. The fixed upstream refutation uses dimension four.",
+        "correspondence": {
+          "conclusion": "The consequent is the existence of a single Hermitian witness whose two input-copy traces equal the identity Choi matrix and whose tensor image is positive semidefinite.",
+          "correspondence": "The target’s IsChannel uses the finite-dimensional Kraus characterization of CPTP maps. The matrix partial traces and identity Choi matrix encode Eqs. (38) and (117)–(120). The Choi positivity criterion gives Definition 27.",
+          "definitions": "Definition 10 gives a joint channel with two partial-trace marginals. Definitions 25 and 27 use one Hermitian witness with two unnormalized Choi marginals and a completely positive generalized Jordan product.",
+          "hypotheses": "For every positive common dimension d, the two complex-linear maps on M_d(ℂ) are channels and share a joint channel whose marginals agree on every input.",
+          "reviewer": "site-review-m56D4EMwA6a1evGXinHYYBTrJfvyaN5HQ9I4_pR8GRY",
+          "scope": "The formalization covers the pairs in C(X) × C(X) in §5.4, including noninvertible pairs. The additional dimension-dependence question in §9 concerns which choices of dimensions admit such pairs.",
+          "source_statement": "The last paragraph of §5.4 conjectures the absence of a compatible pair in C(X) failing generalized Jordan compatibility. The first paragraph of §9 restates the equivalence question."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own finite Kraus maps, partial traces, identity Choi matrix and tensor action. Paper correspondence uses the finite-dimensional Kraus characterization and the Choi positivity criterion.",
+        "domains": "All strictly positive natural d are allowed. Matrix indices for input, Choi reference, copied inputs and the individual outputs are Fin d. The joint output is indexed by Fin d × Fin d.",
+        "evidence": {
+          "audit_sha256": "2f3e3f5824bc903335bdc7fa9e11d886839516d92e4308b52a15024d426e52d5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e0616e81d2024509a982fc27989c9a769cbd5841c12c224fc12a2feeb155914b"
+        },
+        "nonvacuity": "For d = 1, the two scalar identity channels with the scalar identity as their joint channel satisfy the antecedent, and A = 1 satisfies the Jordan witness conditions.",
+        "preparer": "site-publication-8147e3e01591f2f2718715c7d94a709338c808e8",
+        "reviewer": "site-review-m56D4EMwA6a1evGXinHYYBTrJfvyaN5HQ9I4_pR8GRY",
+        "source_sha256": "fd91bcf53a44fc006201a6b55301d32840da308077db4cf1ba41880d3ff09128",
+        "target_digest": "ac9d921941909392f99cf57fafec57cb28d243ca2ed06cf56f7bfb30005a51f5"
+      },
       "source": {
         "authors": [
           "Mark Girard",
@@ -36,7 +60,7 @@
         "revision": "8147e3e01591f2f2718715c7d94a709338c808e8",
         "sha256": "fd91bcf53a44fc006201a6b55301d32840da308077db4cf1ba41880d3ff09128"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac9d921941909392f99cf57fafec57cb28d243ca2ed06cf56f7bfb30005a51f5"
     }
   }
