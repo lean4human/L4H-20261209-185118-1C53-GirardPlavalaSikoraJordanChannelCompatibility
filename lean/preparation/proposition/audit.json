@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The premise 0 < d follows the paper’s positive-dimensional convention and includes the one-dimensional case.",
+      "clause": "universal-implication",
+      "conclusion": "The proposition asks for JordanCompatible when Compatible holds. A solution of the refutation must establish the negation of the entire proposition.",
+      "definitions": "The paper writes C(X) for channels with the same input and output space. The Lean coordinate model takes X to be the complex vector space indexed by Fin d.",
+      "dependencies": "The target uses its own matrix channel predicates and Mathlib. Proposition 26 supplies the reverse implication in the source.",
+      "hypotheses": "IsChannel is required for both maps, followed by the Compatible premise. Neither input has an invertibility or measure-and-prepare requirement.",
+      "nonvacuity": "At dimension one the identity channel admits a joint identity channel, so there are concrete pairs satisfying the antecedent.",
+      "quantifiers": "Every positive natural dimension and every ordered pair of complex-linear endomorphisms at that dimension are quantified universally.",
+      "scope_and_credit": "Girard, Plávala and Sikora proposed the conjecture in §5.4 in 2020. Theorem 30 addresses the invertible case, and TrureTuring supplies the later dimension-four disproof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Kraus formula is valid for rectangular Kraus operators between the two matrix spaces. An empty family cannot be trace preserving with positive input dimension.",
+      "clause": "quantum-channel",
+      "conclusion": "The finite Kraus representation is equivalent to complete positivity and trace preservation for these complex-linear maps.",
+      "definitions": "The complex-linear map is the finite sum of K times the input times K-adjoint. The adjoint products summing to the identity express trace preservation.",
+      "dependencies": "The file defines ofKraus with complex matrix multiplication and adjoints and uses the finite-dimensional Kraus characterization of completely positive maps.",
+      "hypotheses": "Each channel has finite-dimensional complex matrix input and output. This also covers the joint map whose output indices are pairs.",
+      "nonvacuity": "The one-element Kraus family consisting of the identity is a channel on every positive common dimension.",
+      "quantifiers": "For each map identified as a channel the predicate requires a finite Kraus family and specifies its action on every input matrix.",
+      "scope_and_credit": "The paper’s channel convention is in §2.1, pp. 10–11. The Kraus formula is the target encoding of that convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product index set also represents the two distinct tensor positions when both output dimensions are one.",
+      "clause": "joint-channel",
+      "conclusion": "Tracing out Y₂ recovers Φ and tracing out Y₁ recovers Ψ. These two identities establish the compatibility premise.",
+      "definitions": "The right partial trace sums over the second diagonal coordinate of the joint output. The left partial trace sums over the first.",
+      "dependencies": "The target defines both matrix partial traces entrywise and applies the joint channel’s finite Kraus predicate to Γ.",
+      "hypotheses": "The same Γ is complex-linear and satisfies IsChannel from input Mat (Fin d) to output Mat (Fin d × Fin d).",
+      "nonvacuity": "A scalar identity joint channel at d = 1 meets both identities since each partial trace sums over one output index.",
+      "quantifiers": "A single joint channel is existentially quantified for the pair. Both of its marginal identities quantify over all input matrices R.",
+      "scope_and_credit": "Definition 10 and Eq. (38) give ordinary compatibility. The conjecture uses their specialization to equal input and output dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The retained X factor is present even for d = 1. No invertibility condition is imposed on either map or on A.",
+      "clause": "hermitian-witness",
+      "conclusion": "Existence of a witness satisfying the entire conjunction is the generalized Jordan compatibility conclusion.",
+      "definitions": "The witness lives on the ordered triple X, X₁, X₂ with Hermitian expressed as equality with its adjoint.",
+      "dependencies": "Mat on the nested Fin d product models the three-factor matrix space. Mathlib supplies the matrix Hermitian predicate.",
+      "hypotheses": "Both input factors are copies of X. The definition allows any Hermitian A with the stated marginals and image condition.",
+      "nonvacuity": "For one-dimensional scalar identity channels the scalar matrix 1 is Hermitian and supplies the witness.",
+      "quantifiers": "For the given pair there is one A, with the Hermitian condition, both Choi-marginal conditions, and the output positivity condition imposed jointly on it.",
+      "scope_and_credit": "Definition 25 gives the admissible generalized construction and Definition 27 makes the existential claim for the pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d = 1 each partial trace and the Choi sum has exactly one index value in each summation position.",
+      "clause": "identity-choi-marginals",
+      "conclusion": "The two partial traces equal the same identity Choi matrix, as in Eqs. (117) and (120).",
+      "definitions": "traceX1 removes the middle index and traceX2 removes the last index. The identity Choi matrix has entries given by the image of the corresponding matrix unit under the identity map.",
+      "dependencies": "The definitions at Target.lean lines 51–64 compute both partial traces and the unnormalized identity Choi matrix from entries.",
+      "hypotheses": "The remaining two factors are identified by their common ordered bases. The marginal is the unnormalized sum over all pairs of matrix-unit indices.",
+      "nonvacuity": "At d = 1 the identity Choi matrix is the scalar 1 and A = 1 realizes both marginals.",
+      "quantifiers": "Each of the two equations is imposed on the same A at its dimension, with trace sums running over the discarded index.",
+      "scope_and_credit": "The displayed sum is the identity instance of Eq. (28) and occurs explicitly in Definition 25 of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Semidefiniteness permits singular images and zero eigenvalues. The condition also includes the scalar case at d = 1.",
+      "clause": "positive-jordan-image",
+      "conclusion": "By Eq. (119) and the Choi criterion, this positive-semidefinite image is equivalent to complete positivity of the generalized Jordan product.",
+      "definitions": "Tensoring the identity with Φ and Ψ acts respectively on X, X₁, and X₂. The resulting matrix is on X, Y₁, and Y₂.",
+      "dependencies": "tensorMap forms the tensor product of linear maps in matrix-unit bases and reindexes to the paired matrix coordinates. Matrix.PosSemidef supplies the order condition.",
+      "hypotheses": "The positivity constraint applies to the image of A. It follows the two marginal equalities in the witness predicate.",
+      "nonvacuity": "For the one-dimensional identity pair with A = 1 the tensor image is again 1, which is positive semidefinite.",
+      "quantifiers": "The same Hermitian witness is used for the single positive-semidefinite tensor image for the chosen pair Φ and Ψ.",
+      "scope_and_credit": "The predicate matches the generalized product in Definitions 25 and 27. Its image condition is Eq. (119) together with the Choi criterion in §2.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e0616e81d2024509a982fc27989c9a769cbd5841c12c224fc12a2feeb155914b",
+  "repository": "lean4human/L4H-20261209-185118-1C53-GirardPlavalaSikoraJordanChannelCompatibility",
+  "reviewer_operation": "site-review-m56D4EMwA6a1evGXinHYYBTrJfvyaN5HQ9I4_pR8GRY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six frozen README and Lean clauses cover the full positive-dimensional endochannel conjecture after Theorem 30. They account for both individual channel conditions, existence of the joint channel and its two all-input trace identities, Hermiticity of the Jordan witness, both unnormalized identity Choi marginals, and positivity of its tensor image. Proposition 26 supplies the reverse implication, so the target states the conjectured direction.",
+  "source_digest": "fd91bcf53a44fc006201a6b55301d32840da308077db4cf1ba41880d3ff09128",
+  "target_id": "proposition"
+}
