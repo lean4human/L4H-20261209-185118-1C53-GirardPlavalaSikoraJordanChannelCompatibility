@@ -4,6 +4,7 @@ import D5.S3.QuantumChannels.JordanCompatibilityRefutation
 
 open scoped ComplexOrder MatrixOrder
 
+set_option maxRecDepth 4096 in
 open D5.S3.QuantumChannels.JordanCompatibilityRefutation in
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro h
@@ -20,4 +21,9 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
     · simpa only [jordanAction, map_zero] using
         (Matrix.PosSemidef.zero : (0 : Mat (Fin 0 × (Fin 0 × Fin 0))).PosSemidef)
   | succ d =>
-    exact h (Nat.succ d) (Nat.succ_pos d) Φ Ψ hΦ hΨ hCompatible
+    have hΦTarget : JordanChannelCompatibility.IsChannel (⇑Φ) := hΦ
+    have hΨTarget : JordanChannelCompatibility.IsChannel (⇑Ψ) := hΨ
+    have hCompatibleTarget : JordanChannelCompatibility.Compatible Φ Ψ := hCompatible
+    have hJordanTarget : JordanChannelCompatibility.JordanCompatible Φ Ψ :=
+      h (Nat.succ d) (Nat.succ_pos d) Φ Ψ hΦTarget hΨTarget hCompatibleTarget
+    exact hJordanTarget
